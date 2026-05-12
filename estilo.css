@@ -1,0 +1,164 @@
+/* Variáveis CSS: definimos cores globais para facilitar a manutenção*/
+:root {  /* define cores globais*/
+    --cor-primaria: #0984e3;  /* azul para botões e links*/
+    --cor-escura: #2d3436; /* cinza escuro para textos e fundos*/
+    --cor-fundo: #dfe6e9; /*cinza claro para o fundo da página*/
+    --branco: #ffffff;
+    --transicao: 0.3s ease; /* tempo padrao para efeitos animação*/ 
+}
+
+/* reset e box model: resetamos as margins do naveagdor*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;  /* define um padrao */
+    font-family: sans-serif;
+}
+
+/* Containers: limita a larguta do conteudo para nao espalhar em monitores maiores*/
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px; 
+}
+
+/* HEADER: com flex box */
+
+.main-header {
+    background-color: var(--cor-escura);
+    color: var(--branco);
+    padding: 15px 0;   
+}
+
+.header-flex {
+    display: flex;  /*ativa o flexbox no container principal */
+    justify-content: space-between; /*empurra a logo para a equerda e o menu para a direita */
+    align-items: center; 
+}
+
+.logo span {
+    color: var(--cor-primaria);
+    font-weight: bold; /* negrito*/
+}
+
+.nav-menu ul {
+    display: flex; /*transformando em horizontal a lista */
+    list-style: none; /*remove as bolinhas do lado */
+    gap: 20px;
+}
+
+.nav-menu a {
+    color: var(--branco);
+    text-decoration: none; /*remove o sublinhado dos links*/
+    transition: var(--transicao); /*suaviza a mudança de cor no hover*/
+}
+
+.nav-menu a:hover {
+    color: var(--cor-primaria);
+}
+
+/* HERO BANNER com background*/
+.hero-banner {
+    height: 400px;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), /*transição de 2 cores exemplo(por do sol)*/
+    url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200') no-repeat center center/cover;
+    /*background-size: cover faz a imagem preencher todo o espaço sem distorcer a mesma*/
+    display: flex;
+    align-items: center;
+    color: var(--branco);
+    text-align: center;
+}
+
+/* GRID de produtos e cards (box model) */
+
+.titulo-secao {
+    text-align: center;
+    margi: 40px 0;
+    color: var(--cor-escura);
+}
+
+.grid-produtos {
+    display: flex;
+    flex-wrap: wrap; /* permite que itens pulem para a linha de baixo quando nao couberem */
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.card {
+    background: var(--branco);
+    width: 300px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden; /* garante que a imagem nao saia para fora do arredontamento*/
+    transition: transform 0.3s ease; /*prepara o efeito de deslocamento */
+}
+
+/* Efeito de trazer para frente o CARD */
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02); /* sobe 10 px e aumenta em 2% do tamanho */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1); /*sombra profunda para dar o efeito de profundidade (altura) */
+}
+.card-img {
+    height: 200px;
+    background-size: cover; /*garatindo a preencher todo o espaço da div */
+    background-position: center;
+}
+
+.card-corpo {
+    padding: 20px;
+}
+
+.card-corpo h3 {
+    margin-bottom: 10px;
+}
+
+.card-corpo p {
+    color: var(--cor-primaria);
+    font-weight: bold;
+    font-size: 1.2rem; /*rem é outra medida*/
+    margin-bottom: 15px;
+}
+
+.card-corpo button {
+    width: 100%;
+    padding: 10px;
+    background:var(--cor-escura);
+    color:white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Footer */
+.Footer-simples {
+    background: var(--cor-escura);
+    color: var(--branco);
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* Responsividade: Ajustes para telas menores */
+@media(max-width: 768px) {
+    .hero-banner h1 {font-size: 1.8rem;}
+    .card {width:100%}/*Em celulares,o card ocupa 100% da largura*/
+}
+.btn-bonito{
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #0984e3, #6c5ce7);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-bonito:hover{
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}

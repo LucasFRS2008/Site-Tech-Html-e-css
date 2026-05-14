@@ -1,4 +1,4 @@
-Site Tech HTML e CSS
+Site Tech
 Projeto desenvolvido para a disciplina de Front-End utilizando HTML e CSS.
 O objetivo do projeto foi criar um site com temática de tecnologia, aplicando conceitos de estruturação de páginas, estilização, organização de layout e responsividade para diferentes dispositivos.
 
